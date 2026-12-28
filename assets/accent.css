@@ -1,0 +1,49 @@
+:root{--tool:#0f766e}
+
+/* Labels for button groups, styled like the house field labels. */
+.field .lbl { display:block; font-size:.85rem; font-weight:600; color:var(--ink-2); margin-bottom:5px; }
+.field p.hint { margin:5px 0 0; }
+input[type=date] { width:100%; font:inherit; font-size:.95rem; padding:10px 13px; border-radius:9px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); }
+input[type=date]:focus { outline:2px solid var(--tool); outline-offset:1px; border-color:var(--tool); }
+form.card h2 { margin-top:22px; }
+form.card h2:first-child { margin-top:0; }
+.checks { display:grid; gap:8px; margin:0 0 14px; }
+.checks label { display:flex; gap:9px; align-items:flex-start; font-size:.9rem; color:var(--ink-2); line-height:1.4; }
+.checks input { margin-top:3px; flex:none; width:16px; height:16px; accent-color:var(--tool); }
+.checks label[hidden], [hidden] { display:none !important; }
+.row2 > .field > .btn { width:100%; }
+@media (max-width: 480px) { .row2 { grid-template-columns:1fr; gap:0; } .row2 .lbl { display:none; } }
+
+/* Result */
+.muted { color:var(--ink-2); margin:0 0 6px; }
+.errs, .warns, .notes { margin:0 0 14px; padding-left:20px; font-size:.88rem; }
+.errs li { color:var(--ink); margin:4px 0; }
+.warns { list-style:none; padding:0; }
+.warns li { color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-left:3px solid var(--warn); border-radius:8px; padding:9px 12px; margin:8px 0; }
+.notes li { color:var(--ink-2); margin:5px 0; }
+.result-primary .v { overflow-wrap:anywhere; }
+.result-primary .sub b { color:var(--ink); }
+.status { font-size:.88rem; color:var(--ink-2); min-height:1.3em; margin:10px 0 0; }
+.status.bad, p.bad { color:var(--bad); font-weight:600; }
+.btn:disabled { opacity:.55; cursor:not-allowed; }
+
+/* Saved notes, stacked cards so they fit a phone. */
+#saved-card { margin-bottom:10px; }
+#saved-card h2 .hint { font-size:.8rem; font-weight:400; color:var(--ink-3); }
+.saved { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+.note-card { border:1px solid var(--line); border-radius:var(--radius); padding:12px; background:var(--surface); min-width:0; }
+.note-card .nh { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; margin-bottom:8px; }
+.note-card pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 10px; font-size:.8rem; }
+
+/* Rules list in the prose */
+.rules dt { font-weight:700; color:var(--ink); margin-top:10px; }
+.rules dd { margin:2px 0 0; color:var(--ink-2); }
+
+/* Print the determination only. */
+@media print {
+  .hero, form.card, .prose, #saved-card, #result .field, #result .btnrow, #result .status { display:none !important; }
+  .cols.calc { display:block; padding:0; }
+  .sticky { position:static; }
+}
+.print-only { display:none; }
+@media print { .print-only { display:block; white-space:pre-wrap; border:none; background:none; } #answer, #pending { display:none !important; } }

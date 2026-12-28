@@ -1,0 +1,6 @@
+{
+  "name": "gst-place-supply-igst-vs-cgst",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

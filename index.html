@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>GST place of supply: IGST or CGST + SGST? · Open MSME</title>
+  <meta name="description" content="Answer a few questions about a supply and get its GST place of supply under IGST Act sections 10 to 13, whether to charge IGST or CGST + SGST, and the section to cite in the invoice file. Runs entirely in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="GST place of supply: IGST or CGST + SGST? · Open MSME">
+  <meta property="og:description" content="Place of supply for goods, services, bill-to-ship-to, transport, events and OIDAR, with the IGST Act section that decides it.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">place of supply</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Tax · India</div>
+        <h1>GST place of supply: IGST or CGST + SGST?</h1>
+        <p class="lede">Charge IGST where CGST + SGST was due, or the other way round, and your buyer loses the credit while you pay the tax again. Answer a few questions about one supply and see its place of supply, the tax to charge and the IGST Act section that decides it.</p>
+        <div class="who">
+          <span class="pill">Freelancers &amp; service firms</span>
+          <span class="pill">Traders billing across States</span>
+          <span class="pill reg">IGST Act ss. 7, 8, 10–13</span>
+          <span class="pill reg">Nothing leaves your browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <form class="card" id="form" novalidate>
+          <h2>1 · The supply</h2>
+          <div class="row2">
+            <div class="field">
+              <label for="date">Date of supply <span class="hint">the time of supply</span></label>
+              <input type="date" id="date" min="2020-01-26">
+            </div>
+            <div class="field">
+              <span class="lbl" aria-hidden="true">&nbsp;</span>
+              <button type="button" class="btn ghost" id="today">Use today’s date</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="kind-l">Supply of</span>
+            <div class="seg" role="group" aria-labelledby="kind-l" data-key="kind">
+              <button type="button" data-v="goods" aria-pressed="false">Goods</button>
+              <button type="button" data-v="services" aria-pressed="false">Services</button>
+            </div>
+          </div>
+
+          <div id="goods-block" hidden>
+            <div class="field">
+              <label for="goodsTrade">Where the goods go</label>
+              <select id="goodsTrade">
+                <option value="">— choose —</option>
+                <option value="domestic">They stay in India</option>
+                <option value="import">Imported into India</option>
+                <option value="export">Exported from India</option>
+              </select>
+            </div>
+            <div class="field" id="goodsMode-f" hidden>
+              <label for="goodsMode">How they are delivered</label>
+              <select id="goodsMode">
+                <option value="">— choose —</option>
+                <option value="movement">Moved to the buyer (by you, the buyer or a transporter)</option>
+                <option value="billto">Bill-to-ship-to: delivered to someone on the direction of a third person</option>
+                <option value="nomove">Not moved: handed over where they are</option>
+                <option value="installed">Assembled or installed at the buyer’s site</option>
+                <option value="onboard">Sold on board a vessel, aircraft, train or vehicle</option>
+              </select>
+            </div>
+            <div class="field" id="billToState-f" hidden>
+              <label for="billToState">Third person’s principal place of business <span class="hint">the bill-to party who directed the delivery</span></label>
+              <select id="billToState" data-states></select>
+            </div>
+            <div class="field" id="goodsState-f" hidden>
+              <label for="goodsState" id="goodsState-l">Where the goods are delivered</label>
+              <select id="goodsState" data-states></select>
+            </div>
+          </div>
+
+          <div id="service-block" hidden>
+            <div class="field">
+              <label for="service">Kind of service</label>
+              <select id="service"><option value="">— choose —</option></select>
+            </div>
+            <div class="field" id="telecomType-f" hidden>
+              <label for="telecomType">Kind of telecom service</label>
+              <select id="telecomType"><option value="">— choose —</option></select>
+            </div>
+            <div class="field" id="placeState-f" hidden>
+              <label for="placeState" id="placeState-l">Where</label>
+              <select id="placeState" data-states data-out></select>
+            </div>
+            <div class="checks">
+              <label id="multi-f" hidden><input type="checkbox" id="multi"> <span id="multi-l">In more than one State or Union territory</span></label>
+              <label id="alsoOutside-f" hidden><input type="checkbox" id="alsoOutside"> Also supplied at a location outside India <span class="hint">s. 13(6)</span></label>
+              <label id="remote-f" hidden><input type="checkbox" id="remote"> Done remotely by electronic means</label>
+              <label id="tempImport-f" hidden><input type="checkbox" id="tempImport"> The goods were temporarily imported for repair or other treatment and will be re-exported without other use in India</label>
+              <label id="future-f" hidden><input type="checkbox" id="future"> Ticket for future use, point of embarkation not known when issued</label>
+              <label id="courier-f" hidden><input type="checkbox" id="courier"> By mail or courier</label>
+              <label id="destOut-f" hidden><input type="checkbox" id="destOut"> The goods are going to a place outside India</label>
+              <label id="epay-f" hidden><input type="checkbox" id="epay"> Recharge or pre-payment made through internet banking or another electronic mode</label>
+              <label id="bankAccount-f" hidden><input type="checkbox" id="bankAccount"> You are a banking company, financial institution or NBFC and the recipient is your account holder</label>
+            </div>
+            <div class="field" id="destState-f" hidden>
+              <label for="destState">Destination of the goods</label>
+              <select id="destState" data-states data-out></select>
+            </div>
+          </div>
+
+          <h2 id="supplier-h">2 · You, the supplier</h2>
+          <div id="supplier-block">
+            <div class="field">
+              <span class="lbl" id="supplierIn-l">You are located</span>
+              <div class="seg" role="group" aria-labelledby="supplierIn-l" data-key="supplierIn">
+                <button type="button" data-v="IN" aria-pressed="false">In India</button>
+                <button type="button" data-v="OUT" aria-pressed="false">Outside India</button>
+              </div>
+            </div>
+            <div class="row2" id="supplierState-f" hidden>
+              <div class="field">
+                <label for="supplierState">State of the GSTIN on this invoice</label>
+                <select id="supplierState" data-states></select>
+              </div>
+              <div class="field">
+                <label for="supplierGstin">Your GSTIN <span class="hint">optional, checks the State</span></label>
+                <input type="text" id="supplierGstin" autocomplete="off" spellcheck="false" maxlength="20" placeholder="15 characters">
+              </div>
+            </div>
+            <div class="checks" id="supplierSez-f" hidden>
+              <label><input type="checkbox" id="supplierSez"> You are an SEZ unit or SEZ developer</label>
+            </div>
+          </div>
+
+          <h2>3 · The recipient</h2>
+          <div class="field">
+            <span class="lbl" id="recipientIn-l">The recipient is located</span>
+            <div class="seg" role="group" aria-labelledby="recipientIn-l" data-key="recipientIn">
+              <button type="button" data-v="IN" aria-pressed="false">In India</button>
+              <button type="button" data-v="OUT" aria-pressed="false">Outside India</button>
+              <button type="button" data-v="UNKNOWN" aria-pressed="false" id="unknown-btn" hidden>Not known</button>
+            </div>
+          </div>
+          <div class="field" id="recipientRegistered-f" hidden>
+            <span class="lbl" id="recipientRegistered-l">Registered for GST?</span>
+            <div class="seg" role="group" aria-labelledby="recipientRegistered-l" data-key="recipientRegistered">
+              <button type="button" data-v="yes" aria-pressed="false">Registered</button>
+              <button type="button" data-v="no" aria-pressed="false">Unregistered</button>
+            </div>
+          </div>
+          <div class="row2" id="recipientState-f" hidden>
+            <div class="field">
+              <label for="recipientState" id="recipientState-l">State</label>
+              <select id="recipientState" data-states></select>
+              <p class="hint" id="recipientState-h"></p>
+            </div>
+            <div class="field" id="recipientGstin-f">
+              <label for="recipientGstin">Recipient’s GSTIN <span class="hint">optional, checks the State</span></label>
+              <input type="text" id="recipientGstin" autocomplete="off" spellcheck="false" maxlength="20" placeholder="15 characters">
+            </div>
+          </div>
+          <div class="checks" id="recipientSez-f" hidden>
+            <label><input type="checkbox" id="recipientSez"> The recipient is an SEZ unit or SEZ developer</label>
+          </div>
+          <button type="button" class="btn ghost" id="reset">Start again</button>
+        </form>
+
+        <section class="card sticky" id="result" aria-live="polite">
+          <h2>Result</h2>
+          <div id="pending">
+            <p class="muted">Not determined yet. Still needed:</p>
+            <ul class="errs" id="errors"></ul>
+          </div>
+          <div id="answer" hidden>
+            <div class="result-primary">
+              <div class="k">Place of supply</div>
+              <div class="v" id="pos"></div>
+              <div class="sub"><b id="pos-sec"></b> — <span id="pos-why"></span></div>
+            </div>
+            <div class="result-primary tax">
+              <div class="k">Tax to charge</div>
+              <div class="v" id="tax"></div>
+              <div class="sub"><b id="tax-sec"></b> <span id="tax-why"></span></div>
+            </div>
+            <ul class="warns" id="warnings"></ul>
+            <ul class="notes" id="notes"></ul>
+          </div>
+          <div class="field">
+            <label for="ref">Invoice or file reference <span class="hint">optional, for your note</span></label>
+            <input type="text" id="ref" maxlength="60" autocomplete="off" placeholder="e.g. your invoice number">
+          </div>
+          <div class="btnrow">
+            <button class="btn primary" id="save" type="button">Save note in this browser</button>
+            <button class="btn ghost" id="copy" type="button">Copy note</button>
+            <button class="btn ghost" id="print" type="button">Print</button>
+          </div>
+          <p class="status" id="status" role="status"></p>
+          <pre class="print-only" id="print-note"></pre>
+        </section>
+      </div>
+
+      <section class="card" id="saved-card">
+        <h2>Saved notes <span class="hint">kept in this browser on this device only</span></h2>
+        <p class="bad" id="store-error" hidden></p>
+        <p class="muted" id="saved-empty">No notes saved yet. A saved note keeps the answers, the result and the rules exactly as shown when you saved it.</p>
+        <ol class="saved" id="saved"></ol>
+        <div class="btnrow">
+          <button class="btn ghost" id="download" type="button">Download all notes (.txt)</button>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>The tool takes two steps, as the IGST Act does. First it finds the <strong>place of supply</strong>: section 10 for goods moved or delivered within India, section 11 for imports and exports of goods, section 12 for services where you and the recipient are both in India, and section 13 where either of you is outside India. Then sections 7 and 8 compare that place with <strong>your location</strong>, the State of the registration the invoice is issued from. Different States or Union territories, or any supply to or by an SEZ unit or developer, mean an inter-State supply and <strong>IGST</strong>. The same State means <strong>CGST + SGST</strong>; the same Union territory without its own legislature (Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Ladakh, Lakshadweep) means <strong>CGST + UTGST</strong>.</p>
+        <p>The rule changes with the date of supply, so the date is asked first. Three changes are built in: from <strong>1 October 2023</strong> goods sold to an unregistered buyer go to the address on the invoice (clause 10(1)(ca)), and transport of goods no longer follows the destination (proviso to 12(8) and section 13(9) omitted); from <strong>30 March 2026</strong> intermediary services crossing the border follow the recipient’s location (section 13(8)(b) omitted).</p>
+        <p>The tool refuses to answer when an answer it needs is missing, and it gives no single State when the Act splits the value between States (property or events in several States, government advertising). It never fills a gap with a default.</p>
+
+        <h2>Worked example <span class="hint">made up</span></h2>
+        <p>A design studio registered in Maharashtra organises a product launch in Chennai for a client whose GSTIN is in Karnataka, on 1 December 2026. Organising an event for a registered person is placed at the recipient’s location (s. 12(7)(i)), so the place of supply is <strong>Karnataka</strong>, not Tamil Nadu where the event is held. Maharashtra and Karnataka differ, so it is inter-State (s. 7(3)): charge <strong>IGST</strong>. Had the client been unregistered, the place would have been Tamil Nadu (s. 12(7)(ii)), still IGST.</p>
+
+        <h2>The rules it applies</h2>
+        <p>Read from the CBIC tax repository and the Gazette on 29 December 2026. Section texts and dates are in the README with their sources.</p>
+        <dl class="rules">
+          <dt>Goods: s. 10(1)(a)–(e), 10(1)(ca)</dt><dd>Where movement ends; bill-to-ship-to at the third person’s principal place of business; where goods not moved are handed over; place of installation; where taken on board; from 1 Oct 2023, an unregistered buyer’s invoice address (the delivery address where both are shown, CBIC Circular 209/3/2024-GST).</dd>
+          <dt>Imports and exports of goods: s. 11</dt><dd>The importer’s location; the place outside India.</dd>
+          <dt>Services within India: s. 12(2)–(14)</dt><dd>Default, immovable property and lodging, restaurant and personal services, training, admission, events, transport of goods and passengers, on board, telecom, banking, insurance, government advertising.</dd>
+          <dt>Services across the border: s. 13(2)–(12)</dt><dd>Default, work on goods, physical presence, property, events, more than one place (13(6), 13(7)), banking, intermediaries until 29 Mar 2026, hiring of transport, passenger transport, on board, OIDAR.</dd>
+          <dt>Inter-State or intra-State: ss. 7 and 8</dt><dd>Comparing your State with the place of supply; SEZ supplies, imports and supplies to a place outside India are always inter-State.</dd>
+        </dl>
+
+        <h2>What it does not do</h2>
+        <ul>
+          <li>It does not compute any tax amount or rate, or check an HSN or SAC code. For rates, use the Open MSME <a href="https://sreenivas-sadhu-prabhakara.github.io/offline-hsn-sac-gst-rate-finder/">HSN/SAC and GST-rate finder</a>; to check GSTINs in bulk, the <a href="https://sreenivas-sadhu-prabhakara.github.io/gstin-bulk-validator-vendor-filing-risk/">GSTIN bulk validator</a>.</li>
+          <li>It does not split a value between States where the Act requires a split; it tells you a split is needed.</li>
+          <li>It does not test the conditions for an export of services (s. 2(6)) or zero-rating (s. 16), who pays under reverse charge, or the GSTIN check digit.</li>
+          <li>It does not cover supplies in territorial waters (s. 9), supplies to tourists (s. 15), high-sea sales, bonded-warehouse sales, merchant trade, or supplies before 26 January 2020.</li>
+          <li>Saved notes stay in this browser’s storage on this device. They do not sync to another device or browser.</li>
+        </ul>
+        <div class="note">A working aid for the invoice file, not legal advice. The CGST, IGST and UTGST Amendment Bills 2026 were introduced on 21 December 2026 and are not law; if passed they may change these rules from about 1 April 2027. Check the current Act before relying on a result.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/pos.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
