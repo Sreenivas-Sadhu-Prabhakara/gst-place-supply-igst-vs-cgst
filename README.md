@@ -27,7 +27,9 @@ The tool returns:
   `.txt` file.
 
 It refuses to answer, and lists what is missing, when an answer it needs is not given or two answers
-contradict each other (for example a GSTIN whose first two digits are another State's code).
+contradict each other (for example a GSTIN whose first two digits are another State's code). For an
+unregistered recipient, "No address on record" is a choice you must make; an untouched address list is
+an unanswered question.
 
 ## Who it's for
 
@@ -53,9 +55,10 @@ where another source is named.
 | IGST Act s. 13(2)–(12) | Services where either party is outside India: every sub-section except 13(13) (a power to notify) | 1 Jul 2017 | [s. 13](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_IGST_Act/active/chapterv/section13_v1.00.html) |
 | s. 13(9), omitted by the Finance Act 2023, s. 162 | Transport of goods other than mail/courier: destination — only **before 1 Oct 2023**; after, s. 13(2) | omitted 1 Oct 2023 | as above |
 | s. 13(8)(b), omitted by the Finance Act 2026, s. 157 | Intermediary services at the supplier's location — only **before 30 Mar 2026**; after, s. 13(2), the recipient's location | omitted 30 Mar 2026 | [s. 13 footnote 3](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_IGST_Act/active/chapterv/section13_v1.00.html); [Grant Thornton](https://www.grantthornton.in/en/insights/articles/gst-on-intermediary-services/) |
-| IGST Act s. 2(16) as substituted by the Finance Act 2023, s. 160 | "Non-taxable online recipient" = any unregistered person; used only in the note on who pays IGST on OIDAR (s. 14) | 1 Oct 2023 (assumed same notification as ss. 161–162; **not checked**) | [Finance Act 2023](https://www.gstcouncil.gov.in/sites/default/files/2024-04/finance_act_of_2023.pdf) |
+| IGST Act s. 2(16) as substituted by the Finance Act 2023, s. 160 | "Non-taxable online recipient" = any unregistered person; used only in the note on who pays IGST on OIDAR (s. 14) | 1 Oct 2023 (Notification 28/2023-CT brings ss. 137–162, except 149–154, into force that day) | [Finance Act 2023](https://www.gstcouncil.gov.in/sites/default/files/2024-04/finance_act_of_2023.pdf); [Notification 28/2023-CT](https://www.gstcouncil.gov.in/sites/default/files/2024-05/gst-ct-28-2023.pdf) |
 | IGST Act s. 5(1) proviso, s. 5(3), s. 14, s. 16, s. 2(6) | Named in notes only (IGST on imports collected by Customs; reverse charge; OIDAR supplier pays; zero-rating; export of services). The tool does **not** test them | — | 2020 consolidated text on CBIC |
-| GST State codes; UTs without a legislature use UTGST | 36 States/UTs; codes 25 and 28 handled as legacy prefixes; 97 and 99 refused | — | From the maintainer's knowledge of the GST portal code list: **not re-checked against a source in this build** |
+| UTGST Act 2017 s. 2(8) | CGST + UTGST only in Andaman and Nicobar Islands, Lakshadweep, Dadra and Nagar Haveli and Daman and Diu, Ladakh, Chandigarh (each a separate UT); Delhi, Puducherry and Jammu and Kashmir take SGST | clauses (iii)–(iv) substituted by the Finance Act 2020 (27 Mar 2020); commencement date not checked | [UTGST Act, CBIC 2020 text](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_ut_gst_act/documents/Union_Territory_Goods_And_Services_Tax_Act,_2017_27-March-2020.html) |
+| GST State codes | 36 States/UTs; codes 25 and 28 handled as legacy prefixes; 97 and 99 refused | — | Matches the secondary list in the [Zoho Books GST state-code page](https://www.zoho.com/in/books/kb/gst/valid-state-codes-list.html); **not checked against the GST portal itself** |
 
 Watch items, shown in the tool and not applied:
 

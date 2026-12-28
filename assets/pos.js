@@ -35,6 +35,7 @@
   var BY_CODE = {};
   STATES.forEach(function (s) { BY_CODE[s[0]] = { code: s[0], name: s[1], kind: s[2] }; });
   var OUT = "OUT";
+  var NO_ADDRESS = "NONE"; // the explicit answer "No address on record" for an unregistered recipient
 
   function stateName(code) {
     if (code === OUT) return "Outside India";
@@ -235,7 +236,7 @@
 
   function telecom(i, c) {
     var rs = i.recipientState, p = i.placeState, t = i.telecomType;
-    if (!TELECOM[t]) { c.err("Choose the kind of telecom or broadcasting service."); return null; }
+    if (!Object.prototype.hasOwnProperty.call(TELECOM, t)) { c.err("Choose the kind of telecom or broadcasting service."); return null; }
     if (t === "fixed") {
       if (!c.needPlace(p, "where the line, circuit, cable or dish antenna is installed")) return null;
       if (i.multi) return split("12(11), Explanation", "a leased circuit installed in more than one State for a consolidated amount: the supply is in each State, in proportion to the value for each");
@@ -331,6 +332,10 @@
   function taxType(i, r, c) {
     var sez = !!(i.supplierSez || i.recipientSez);
     function tax(code, label, section) { return { code: code, label: label, section: section, why: SECTION_TEXT[section] || "" }; }
+    if (r.pos === "SPLIT" && sez) {
+      c.note("The value is still split between the States for the place of supply, but every part is IGST: the supply is to or by an SEZ unit or developer.");
+      return tax("IGST", "IGST", "7(5)(b)");
+    }
     if (r.pos === "SPLIT") return { code: "SPLIT", label: "No single answer: split the value between the States", section: null, why: "Each State's share is a separate supply: compare each State with the supplier's State as below, part by part." };
     if (i.kind === "goods" && i.goodsTrade === "import") {
       c.note("IGST on imported goods is levied and collected by Customs with the bill of entry (IGST Act s. 5(1), proviso), not on the seller's invoice.");
@@ -415,7 +420,8 @@
           if (rg.note) c.note(rg.note);
         }
       } else if (i.recipientRegistered === "no") {
-        if (i.recipientState && !isState(i.recipientState)) c.err("Choose the State of the recipient's address, or “No address on record”.");
+        // "No address on record" must be chosen (NONE); a blank is an unanswered question, never a default.
+        if (i.recipientState !== NO_ADDRESS && !isState(i.recipientState)) c.err("Choose the State of the recipient's address, or “No address on record”.");
         if (i.recipientSez) c.err("An SEZ unit or developer is registered: answer that the recipient is registered.");
       } else c.err("Say whether the recipient is registered for GST.");
     } else if (i.recipientIn === OUT) {
@@ -479,7 +485,7 @@
     }
     L.push(["Recipient", where(i.recipientIn, i.recipientState, function (s) {
       if (i.recipientRegistered === "yes") return "Registered, GSTIN in " + (s || "State " + NA) + (i.recipientSez ? ", SEZ unit or developer" : "");
-      if (i.recipientRegistered === "no") return "Unregistered, address " + (s ? "in " + s : "not on record");
+      if (i.recipientRegistered === "no") return "Unregistered, address " + (s ? "in " + s : i.recipientState === NO_ADDRESS ? "not on record" : NA);
       return "In India, registration " + NA;
     })]);
     return L;
@@ -507,7 +513,7 @@
 
   var api = {
     LAW_READ_ON: LAW_READ_ON, MIN_DATE: MIN_DATE, D_2023: D_2023, D_INTERMEDIARY_GONE: D_INTERMEDIARY_GONE, D_BILLS_2026: D_BILLS_2026,
-    STATES: STATES, SERVICES: SERVICES, TELECOM: TELECOM, OUT: OUT,
+    STATES: STATES, SERVICES: SERVICES, TELECOM: TELECOM, OUT: OUT, NO_ADDRESS: NO_ADDRESS,
     stateName: stateName, gstinState: gstinState, validDate: validDate,
     decide: decide, describeInput: describeInput, recordText: recordText
   };

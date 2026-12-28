@@ -23,9 +23,11 @@
   P.SERVICES.forEach(function (s) { $("service").appendChild(new Option(s.label, s.key)); });
   Object.keys(P.TELECOM).forEach(function (k) { $("telecomType").appendChild(new Option(P.TELECOM[k], k)); });
 
+  // "No address on record" is its own choice, so leaving the list untouched is never read as an answer.
   function setRecipientStateOptions(withNone) {
-    var s = $("recipientState"), first = s.options[0];
-    first.textContent = withNone ? "No address on record" : "— choose —";
+    var s = $("recipientState"), none = s.querySelector('option[value="' + P.NO_ADDRESS + '"]');
+    if (withNone && !none) s.insertBefore(new Option("No address on record", P.NO_ADDRESS), s.options[1]);
+    if (!withNone && none) none.remove();
   }
 
   // ---- read the form ----
@@ -79,8 +81,8 @@
     $("recipientState-l").textContent = reg === "yes" ? (importing ? "State of the importer’s GSTIN" : "State of the recipient’s GSTIN that receives this supply")
       : "State of the recipient’s address on your records";
     $("recipientState-h").textContent = reg === "yes" ? "Its registered place of business, not its head office in another State."
-      : goods ? "For goods: the address recorded on the invoice. If the invoice shows a billing and a delivery address, use the delivery address (CBIC Circular 209/3/2024-GST)."
-        : "Leave as “No address on record” if you hold none.";
+      : goods ? "For goods: the address recorded on the invoice. If the invoice shows a billing and a delivery address, use the delivery address (CBIC Circular 209/3/2024-GST). Choose “No address on record” only if the invoice records none."
+        : "Choose “No address on record” if you hold none.";
 
     var cat = services ? P.SERVICES.filter(function (s) { return s.key === i.service; })[0] : null;
     var abroad = SEGS.supplierIn === "OUT" || SEGS.recipientIn === "OUT";

@@ -46,7 +46,7 @@ test("goods to an unregistered buyer from 1 Oct 2023: invoice address (10(1)(ca)
 });
 
 test("unregistered goods buyer, no address on invoice: supplier's location, so CGST + SGST even though goods go elsewhere", () => {
-  const r = ok(goods({ recipientRegistered: "no", recipientState: "", goodsState: "29" }));
+  const r = ok(goods({ recipientRegistered: "no", recipientState: "NONE", goodsState: "29" }));
   assert.equal(r.pos, "27");
   assert.equal(r.tax.code, "CGST+SGST");
 });
@@ -59,7 +59,7 @@ test("unregistered buyer whose billing State differs from delivery: warns about 
 
 test("services to a registered person: the GSTIN State, and to an unregistered person with no address: supplier State", () => {
   assert.equal(ok(svc({})).pos, "29");
-  const u = ok(svc({ recipientRegistered: "no", recipientState: "" }));
+  const u = ok(svc({ recipientRegistered: "no", recipientState: "NONE" }));
   assert.equal(u.place.section, "IGST Act s. 12(2)(b)(ii)");
   assert.equal(u.pos, "27");
   assert.equal(u.tax.code, "CGST+SGST");
@@ -90,10 +90,10 @@ test("transport of goods: registered = recipient; unregistered = where handed ov
 });
 
 test("passenger transport, future-use ticket with unknown embarkation falls back to s. 12(2)", () => {
-  const r = ok(svc({ service: "passenger", future: true, recipientRegistered: "no", recipientState: "" }));
+  const r = ok(svc({ service: "passenger", future: true, recipientRegistered: "no", recipientState: "NONE" }));
   assert.match(r.place.section, /12\(9\), proviso, so 12\(2\)\(b\)\(ii\)/);
   assert.equal(r.pos, "27");
-  assert.equal(ok(svc({ service: "passenger", placeState: "33", recipientRegistered: "no", recipientState: "" })).pos, "33");
+  assert.equal(ok(svc({ service: "passenger", placeState: "33", recipientRegistered: "no", recipientState: "NONE" })).pos, "33");
 });
 
 test("telecom branches", () => {
@@ -101,7 +101,7 @@ test("telecom branches", () => {
   assert.equal(ok(svc({ service: "telecom", telecomType: "postpaid" })).pos, "29");
   assert.equal(ok(svc({ service: "telecom", telecomType: "prepaidAgent", placeState: "33" })).place.section, "IGST Act s. 12(11)(c)(i)");
   assert.equal(ok(svc({ service: "telecom", telecomType: "prepaidDirect", placeState: "33", epay: true })).place.section, "IGST Act s. 12(11), second proviso");
-  assert.equal(ok(svc({ service: "telecom", telecomType: "other", recipientRegistered: "no", recipientState: "" })).pos, "27");
+  assert.equal(ok(svc({ service: "telecom", telecomType: "other", recipientRegistered: "no", recipientState: "NONE" })).pos, "27");
 });
 
 // ---- Risk 2: the rule in force on the date of supply is ignored ----
@@ -134,7 +134,7 @@ test("cross-border transport of goods: destination until 30 Sep 2023 (s. 13(9)),
 });
 
 test("domestic transport of goods to a destination abroad: proviso until 30 Sep 2023 only", () => {
-  const o = { service: "goodstransport", destOut: true, placeState: "27", recipientRegistered: "no", recipientState: "" };
+  const o = { service: "goodstransport", destOut: true, placeState: "27", recipientRegistered: "no", recipientState: "NONE" };
   assert.equal(ok(svc(Object.assign({ date: "2023-09-30" }, o))).pos, "OUT");
   const after = ok(svc(Object.assign({ date: "2023-10-01" }, o)));
   assert.equal(after.pos, "27");
@@ -228,7 +228,7 @@ test("property or event in several States: SPLIT, never a single State or tax", 
   assert.equal(r.tax.section, null);
   assert.equal(ok(svc({ service: "govtad" })).pos, "SPLIT");
   assert.equal(ok(svc({ service: "admission", recipientIn: "OUT", placeState: "33", multi: true })).place.section, "IGST Act s. 13(5) with 13(7)");
-  assert.equal(ok(svc({ service: "event", recipientRegistered: "no", recipientState: "", placeState: "33", multi: true })).pos, "SPLIT");
+  assert.equal(ok(svc({ service: "event", recipientRegistered: "no", recipientState: "NONE", placeState: "33", multi: true })).pos, "SPLIT");
 });
 
 test("missing answers are refused, never defaulted", () => {
@@ -239,9 +239,9 @@ test("missing answers are refused, never defaulted", () => {
   refused(svc({ service: "personal", placeState: "" }), /actually performed/);
   refused(goods({ goodsMode: "billto", billToState: "" }), /principal place of business/);
   refused(goods({ goodsMode: "" }), /how the goods/);
-  refused(svc({ service: "insurance", recipientRegistered: "no", recipientState: "" }), /no fallback/);
+  refused(svc({ service: "insurance", recipientRegistered: "no", recipientState: "NONE" }), /no fallback/);
   refused(svc({ service: "telecom", telecomType: "" }), /telecom/);
-  refused(svc({ service: "immovable", placeState: "OUT", recipientRegistered: "no", recipientState: "" }), /property outside India/);
+  refused(svc({ service: "immovable", placeState: "OUT", recipientRegistered: "no", recipientState: "NONE" }), /property outside India/);
   refused(P.decide({}));
   refused(P.decide(null));
 });
@@ -266,7 +266,7 @@ test("every result across a grid of inputs names its place-of-supply rule and ei
   const states = ["27", "29", "04", "OUT", ""];
   let results = 0;
   for (const kind of ["goods", "services"]) for (const supplierIn of ["IN", "OUT"]) for (const recipientIn of ["IN", "OUT", "UNKNOWN"])
-    for (const reg of ["yes", "no"]) for (const rs of ["29", "27", ""]) for (const ps of states)
+    for (const reg of ["yes", "no"]) for (const rs of ["29", "27", "", "NONE"]) for (const ps of states)
       for (const sub of kind === "goods" ? ["movement", "billto", "nomove", "installed", "onboard", "import", "export"] : P.SERVICES.map((s) => s.key))
         for (const date of ["2023-09-30", "2026-03-29", "2026-12-01"]) {
           const goodsTrade = sub === "import" || sub === "export" ? sub : "domestic";
@@ -322,4 +322,32 @@ test("an answer to a question the chosen supply does not ask cannot change the r
   assert.equal(b.pos, a.pos);
   assert.equal(b.place.section, a.place.section);
   assert.equal(b.tax.code, a.tax.code);
+});
+
+// ---- Review fixes (MSME-663 review, 29 Dec 2026) ----
+test("review: an unregistered recipient's address left unanswered is refused, not read as 'no address on record'", () => {
+  // Goods delivered to Kerala for an unregistered buyer: a blank address must not give the supplier's State and CGST + SGST.
+  refused(goods({ supplierState: "29", recipientRegistered: "no", recipientState: "", goodsState: "32" }), /No address on record/);
+  refused(svc({ recipientRegistered: "no", recipientState: "" }), /No address on record/);
+  refused(svc({ service: "banking", recipientRegistered: "no", recipientState: "" }), /No address on record/);
+  // The explicit choice still gives the s. 10(1)(ca) / 12(2)(b)(ii) answer, and the note says so.
+  const none = ok(goods({ supplierState: "29", recipientRegistered: "no", recipientState: "NONE", goodsState: "32" }));
+  assert.equal(none.pos, "29");
+  assert.match(P.recordText(none), /Unregistered, address not on record/);
+  // A refused note never prints the unanswered address as an answer.
+  assert.match(P.recordText(svc({ recipientRegistered: "no", recipientState: "" })), /Unregistered, address not answered/);
+  refused(svc({ recipientRegistered: "yes", recipientState: "NONE" }), /recipient's GSTIN/);
+});
+
+test("review: a telecom kind that is not in the list (e.g. an Object property name) is refused by the API", () => {
+  for (const t of ["__proto__", "constructor", "toString", "hasOwnProperty"]) refused(svc({ service: "telecom", telecomType: t }), /telecom/);
+});
+
+test("review: a supply to an SEZ unit split between States is IGST for every part, not 'compare each State'", () => {
+  const r = ok(svc({ service: "telecom", telecomType: "fixed", placeState: "27", multi: true, recipientState: "27", recipientSez: true }));
+  assert.equal(r.pos, "SPLIT");
+  assert.equal(r.tax.code, "IGST");
+  assert.equal(r.tax.section, "IGST Act s. 7(5)(b)");
+  assert.ok(r.notes.some((n) => /every part is IGST/.test(n)));
+  assert.equal(ok(svc({ service: "immovable", placeState: "27", multi: true, recipientState: "27" })).tax.code, "SPLIT");
 });
